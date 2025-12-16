@@ -1,0 +1,81 @@
+import { useRouter } from 'expo-router';
+import { StyleSheet, Text, View } from 'react-native';
+import Button from '../../components/Button';
+import { Colors, Layout } from '../../constants/Colors';
+
+export default function WelcomePage() {
+    const router = useRouter();
+
+    return (
+        <View style={styles.container}>
+            <View style={styles.content}>
+                <Text style={styles.title}>remAIn</Text>
+                <Text style={styles.subtitle}>悩む時間に、寄り添うAI</Text>
+
+                {/* Abstract Art Placeholder */}
+                <View style={styles.artPlaceholder}>
+                    <View style={styles.circle1} />
+                    <View style={styles.circle2} />
+                </View>
+            </View>
+
+            <View style={styles.footer}>
+                <Button title="はじめる" onPress={() => router.push('/core/auth')} />
+            </View>
+        </View>
+    );
+}
+
+const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        backgroundColor: Colors.light.background,
+        padding: Layout.spacing.l,
+    },
+    content: {
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    title: {
+        fontFamily: 'NotoSansJP_700Bold',
+        fontSize: 40,
+        color: Colors.light.primary,
+        marginBottom: Layout.spacing.s,
+    },
+    subtitle: {
+        fontFamily: 'NotoSansJP_400Regular',
+        fontSize: 16,
+        color: Colors.light.muted,
+        marginBottom: Layout.spacing.xxl,
+    },
+    artPlaceholder: {
+        width: 200,
+        height: 200,
+        position: 'relative',
+        marginTop: Layout.spacing.xl,
+    },
+    circle1: {
+        position: 'absolute',
+        top: 0,
+        left: 20,
+        width: 120,
+        height: 120,
+        borderRadius: 60,
+        backgroundColor: Colors.light.secondary,
+        opacity: 0.6,
+    },
+    circle2: {
+        position: 'absolute',
+        bottom: 0,
+        right: 20,
+        width: 140,
+        height: 140,
+        borderRadius: 70,
+        backgroundColor: Colors.light.primary,
+        opacity: 0.4,
+    },
+    footer: {
+        paddingBottom: Layout.spacing.xl,
+    },
+});

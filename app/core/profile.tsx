@@ -1,14 +1,16 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import Button from '../../components/Button';
 import { Colors, Layout } from '../../constants/Colors';
 import { useAuthStore } from '../../stores/authStore';
 
-const GENDERS = ['男性', '女性', 'その他/無回答'];
+const GENDERS = ['male', 'female', 'other'];
 
 export default function ProfilePage() {
     const router = useRouter();
+    const { t } = useTranslation();
     const { completeProfile } = useAuthStore();
 
     const [nickname, setNickname] = useState('');
@@ -33,16 +35,16 @@ export default function ProfilePage() {
 
     return (
         <ScrollView contentContainerStyle={styles.container}>
-            <Text style={styles.header}>プロフィール設定</Text>
+            <Text style={styles.header}>{t('profile.title')}</Text>
             <Text style={styles.description}>
-                よりあなたに寄り添うために、{'\n'}少しだけ教えてください。
+                {t('profile.description')}
             </Text>
 
             <View style={styles.formGroup}>
-                <Text style={styles.label}>ニックネーム</Text>
+                <Text style={styles.label}>{t('profile.nickname')}</Text>
                 <TextInput
                     style={styles.input}
-                    placeholder="例: れみ"
+                    placeholder={t('profile.nicknamePlaceholder')}
                     placeholderTextColor={Colors.light.muted}
                     value={nickname}
                     onChangeText={setNickname}
@@ -50,7 +52,7 @@ export default function ProfilePage() {
             </View>
 
             <View style={styles.formGroup}>
-                <Text style={styles.label}>性別</Text>
+                <Text style={styles.label}>{t('profile.gender')}</Text>
                 <View style={styles.genderContainer}>
                     {GENDERS.map((g) => (
                         <TouchableOpacity
@@ -64,17 +66,17 @@ export default function ProfilePage() {
                             <Text style={[
                                 styles.genderText,
                                 gender === g && styles.genderTextActive
-                            ]}>{g}</Text>
+                            ]}>{t(`profile.genders.${g}`)}</Text>
                         </TouchableOpacity>
                     ))}
                 </View>
             </View>
 
             <View style={styles.formGroup}>
-                <Text style={styles.label}>生まれ年 (西暦)</Text>
+                <Text style={styles.label}>{t('profile.birthYear')}</Text>
                 <TextInput
                     style={styles.input}
-                    placeholder="例: 1995"
+                    placeholder={t('profile.birthYearPlaceholder')}
                     placeholderTextColor={Colors.light.muted}
                     value={birthYear}
                     onChangeText={(text) => setBirthYear(text.replace(/[^0-9]/g, '').slice(0, 4))}
@@ -85,7 +87,7 @@ export default function ProfilePage() {
             <View style={styles.spacer} />
 
             <Button
-                title={isSubmitting ? "保存中..." : "設定を保存して進む"}
+                title={isSubmitting ? t('profile.saving') : t('profile.saveAndContinue')}
                 onPress={handleComplete}
                 variant={isValid ? 'primary' : 'outline'}
                 style={{ opacity: isValid ? 1 : 0.5 }}

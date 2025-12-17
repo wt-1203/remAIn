@@ -1,4 +1,5 @@
 import { useRouter } from 'expo-router';
+import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import Button from '../../components/Button';
 import { Colors, Layout } from '../../constants/Colors';
@@ -6,35 +7,44 @@ import { useDiagnosticsStore } from '../../stores/diagnosticsStore';
 
 export default function ResultPage() {
     const router = useRouter();
+    const { t, i18n } = useTranslation();
     const { personalityResult, loveResult, workResult } = useDiagnosticsStore();
+
+    const lang = i18n.language.startsWith('ja') ? 'ja' : 'en';
+
+    const getLocalizedText = (text: any) => {
+        if (!text) return '';
+        if (typeof text === 'string') return text;
+        return text[lang] || text['en'] || '';
+    };
 
     return (
         <ScrollView style={styles.container}>
             <View style={styles.content}>
-                <Text style={styles.header}>あなたの診断結果</Text>
+                <Text style={styles.header}>{t('result.title')}</Text>
 
                 <View style={styles.resultCard}>
-                    <Text style={styles.resultLabel}>基本性格</Text>
+                    <Text style={styles.resultLabel}>{t('result.type.personality')}</Text>
                     {personalityResult ? (
                         <>
-                            <Text style={styles.resultValue}>{personalityResult.name}</Text>
-                            <Text style={styles.resultAlias}>{personalityResult.alias}</Text>
-                            <Text style={styles.resultDesc}>{personalityResult.description}</Text>
+                            <Text style={styles.resultValue}>{getLocalizedText(personalityResult.name)}</Text>
+                            <Text style={styles.resultAlias}>{getLocalizedText(personalityResult.alias)}</Text>
+                            <Text style={styles.resultDesc}>{getLocalizedText(personalityResult.description)}</Text>
                         </>
                     ) : (
-                        <Text style={styles.resultValue}>未診断</Text>
+                        <Text style={styles.resultValue}>{t('result.untested')}</Text>
                     )}
                 </View>
 
                 {loveResult && (
                     <View style={styles.resultCard}>
-                        <Text style={styles.resultLabel}>恋愛傾向</Text>
+                        <Text style={styles.resultLabel}>{t('result.type.love')}</Text>
                         {/* loveResult comes as Object or String depending on setup. Assuming Type object now. */}
                         {typeof loveResult === 'object' && loveResult !== null ? (
                             <>
-                                <Text style={styles.resultValue}>{loveResult.name}</Text>
-                                <Text style={styles.resultAlias}>{loveResult.alias}</Text>
-                                <Text style={styles.resultDesc}>{loveResult.description}</Text>
+                                <Text style={styles.resultValue}>{getLocalizedText(loveResult.name)}</Text>
+                                <Text style={styles.resultAlias}>{getLocalizedText(loveResult.alias)}</Text>
+                                <Text style={styles.resultDesc}>{getLocalizedText(loveResult.description)}</Text>
                             </>
                         ) : (
                             <Text style={styles.resultValue}>{String(loveResult)}</Text>
@@ -44,12 +54,12 @@ export default function ResultPage() {
 
                 {workResult && (
                     <View style={styles.resultCard}>
-                        <Text style={styles.resultLabel}>仕事スタイル</Text>
+                        <Text style={styles.resultLabel}>{t('result.type.work')}</Text>
                         {typeof workResult === 'object' && workResult !== null ? (
                             <>
-                                <Text style={styles.resultValue}>{workResult.name}</Text>
-                                <Text style={styles.resultAlias}>{workResult.alias}</Text>
-                                <Text style={styles.resultDesc}>{workResult.description}</Text>
+                                <Text style={styles.resultValue}>{getLocalizedText(workResult.name)}</Text>
+                                <Text style={styles.resultAlias}>{getLocalizedText(workResult.alias)}</Text>
+                                <Text style={styles.resultDesc}>{getLocalizedText(workResult.description)}</Text>
                             </>
                         ) : (
                             <Text style={styles.resultValue}>{String(workResult)}</Text>
@@ -58,12 +68,12 @@ export default function ResultPage() {
                 )}
 
                 <Text style={styles.note}>
-                    この結果をもとに、AIがあなたに{'\n'}寄り添った会話をします。
+                    {t('result.note')}
                 </Text>
 
                 <View style={styles.footer}>
                     <Button
-                        title="AIと話す"
+                        title={t('result.talkToAi')}
                         onPress={() => router.replace('/main/chat')}
                     />
                 </View>

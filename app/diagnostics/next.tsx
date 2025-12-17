@@ -1,4 +1,5 @@
 import { useRouter } from 'expo-router';
+import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
 import Button from '../../components/Button';
 import { Colors, Layout } from '../../constants/Colors';
@@ -6,19 +7,20 @@ import { useDiagnosticsStore } from '../../stores/diagnosticsStore';
 
 export default function NextDiagnosticPage() {
     const router = useRouter();
+    const { t } = useTranslation();
     const { loveResult, workResult } = useDiagnosticsStore();
 
     return (
         <View style={styles.container}>
-            <Text style={styles.header}>診断完了</Text>
+            <Text style={styles.header}>{t('next.title')}</Text>
             <Text style={styles.description}>
-                基本診断が完了しました。{'\n'}さらに詳しく知りたいことはありますか？
+                {t('next.description')}
             </Text>
 
             <View style={styles.actions}>
                 {!loveResult && (
                     <Button
-                        title="恋愛について診断する"
+                        title={t('next.diagnoseLove')}
                         variant="secondary"
                         onPress={() => router.push({ pathname: '/diagnostics/quiz', params: { type: 'love' } })}
                         style={{ marginBottom: 16 }}
@@ -27,7 +29,7 @@ export default function NextDiagnosticPage() {
 
                 {!workResult && (
                     <Button
-                        title="仕事について診断する"
+                        title={t('next.diagnoseWork')}
                         variant="secondary"
                         onPress={() => router.push({ pathname: '/diagnostics/quiz', params: { type: 'work' } })}
                         style={{ marginBottom: 16 }}
@@ -35,7 +37,7 @@ export default function NextDiagnosticPage() {
                 )}
 
                 <Button
-                    title="結果を見る"
+                    title={t('next.viewResult')}
                     variant="primary"
                     onPress={() => router.replace('/diagnostics/result')}
                 />

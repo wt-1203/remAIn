@@ -1,5 +1,6 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Button from '../../components/Button';
 import { Colors, Layout } from '../../constants/Colors';
@@ -7,8 +8,17 @@ import { DiagnosticType, useDiagnosticsStore } from '../../stores/diagnosticsSto
 
 export default function QuizPage() {
     const router = useRouter();
+    const { t, i18n } = useTranslation();
     const { type } = useLocalSearchParams<{ type: DiagnosticType }>();
     const currentType = type || 'personality';
+    const lang = i18n.language.startsWith('ja') ? 'ja' : 'en';
+
+    // Helper to handle both old string data and new LocalizedText
+    const getLocalizedText = (text: any) => {
+        if (!text) return '';
+        if (typeof text === 'string') return text;
+        return text[lang] || text['en'] || '';
+    };
 
     const { questions, fetchQuestions, seedQuestions, saveResults } = useDiagnosticsStore();
     const [currentIndex, setCurrentIndex] = useState(0);
@@ -50,7 +60,7 @@ export default function QuizPage() {
         await seedQuestions(currentType);
         await fetchQuestions(currentType);
         setIsLoading(false);
-        Alert.alert('完了', 'データ投入が完了しました！');
+        Alert.alert(t('quiz.seed.title'), t('quiz.seed.message'));
     };
 
     const isLoadableType = ['personality', 'love', 'work'].includes(currentType);
@@ -58,7 +68,7 @@ export default function QuizPage() {
     if (isLoadableType && questions.length === 0) {
         return (
             <View style={styles.container}>
-                <Text style={styles.text}>質問データを読み込み中...</Text>
+                <Text style={styles.text}>{t('quiz.loading')}</Text>
                 {/* Dev Only: Seed Button */}
                 <Button
                     title={`データ投入 (${currentType})`}
@@ -71,25 +81,25 @@ export default function QuizPage() {
         );
     }
 
-    const currentQuestion = questions[currentIndex] || { text: '質問が見つかりません', id: '0' };
+    const currentQuestion = questions[currentIndex] || { text: t('quiz.notFound'), id: '0' };
     const progress = `${currentIndex + 1} / ${questions.length}`;
 
     return (
         <ScrollView contentContainerStyle={styles.container}>
-            <Text style={styles.header}>性格診断 ({progress})</Text>
+            <Text style={styles.header}>{t('quiz.title')} ({progress})</Text>
 
             <View style={styles.card}>
                 <Text style={styles.question}>
-                    Q{currentIndex + 1}. {currentQuestion.text}
+                    Q{currentIndex + 1}. {getLocalizedText(currentQuestion.text)}
                 </Text>
             </View>
 
             <View style={styles.options}>
-                <Button title="とても当てはまる" onPress={() => handleAnswer(5)} variant="outline" style={styles.optionButton} />
-                <Button title="やや当てはまる" onPress={() => handleAnswer(4)} variant="outline" style={styles.optionButton} />
-                <Button title="どちらともいえない" onPress={() => handleAnswer(3)} variant="outline" style={styles.optionButton} />
-                <Button title="あまり当てはまらない" onPress={() => handleAnswer(2)} variant="outline" style={styles.optionButton} />
-                <Button title="全く当てはまらない" onPress={() => handleAnswer(1)} variant="outline" style={styles.optionButton} />
+                <Button title={t('quiz.options.5')} onPress={() => handleAnswer(5)} variant="outline" style={styles.optionButton} />
+                <Button title={t('quiz.options.4')} onPress={() => handleAnswer(4)} variant="outline" style={styles.optionButton} />
+                <Button title={t('quiz.options.3')} onPress={() => handleAnswer(3)} variant="outline" style={styles.optionButton} />
+                <Button title={t('quiz.options.2')} onPress={() => handleAnswer(2)} variant="outline" style={styles.optionButton} />
+                <Button title={t('quiz.options.1')} onPress={() => handleAnswer(1)} variant="outline" style={styles.optionButton} />
             </View>
         </ScrollView>
     );

@@ -1,16 +1,18 @@
 import { useRouter } from 'expo-router';
+import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
 import Button from '../../components/Button';
 import { Colors, Layout } from '../../constants/Colors';
 
 export default function WelcomePage() {
     const router = useRouter();
+    const { t } = useTranslation();
 
     return (
         <View style={styles.container}>
             <View style={styles.content}>
-                <Text style={styles.title}>remAIn</Text>
-                <Text style={styles.subtitle}>悩む時間に、寄り添うAI</Text>
+                <Text style={styles.title}>{t('appName')}</Text>
+                <Text style={styles.subtitle}>{t('welcome.subtitle')}</Text>
 
                 {/* Abstract Art Placeholder */}
                 <View style={styles.artPlaceholder}>
@@ -20,7 +22,7 @@ export default function WelcomePage() {
             </View>
 
             <View style={styles.footer}>
-                <Button title="はじめる" onPress={() => router.push('/core/auth')} />
+                <Button title={t('welcome.start')} onPress={() => router.push('/core/auth')} />
             </View>
         </View>
     );

@@ -1,34 +1,36 @@
 import { useRouter } from 'expo-router';
+import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
 import Button from '../../components/Button';
 import { Colors, Layout } from '../../constants/Colors';
 
 export default function OnboardingPage() {
     const router = useRouter();
+    const { t } = useTranslation();
 
     return (
         <View style={styles.container}>
             <View style={styles.content}>
-                <Text style={styles.title}>remAInの3つの約束</Text>
+                <Text style={styles.title}>{t('onboarding.title')}</Text>
 
                 <View style={styles.card}>
-                    <Text style={styles.cardTitle}>1. 否定しません</Text>
-                    <Text style={styles.cardText}>あなたの感情や考えを、{'\n'}そのまま受け止めます。</Text>
+                    <Text style={styles.cardTitle}>{t('onboarding.promise1.title')}</Text>
+                    <Text style={styles.cardText}>{t('onboarding.promise1.text')}</Text>
                 </View>
 
                 <View style={styles.card}>
-                    <Text style={styles.cardTitle}>2. 評価しません</Text>
-                    <Text style={styles.cardText}>良い・悪いの判断をせず、{'\n'}ただ横にいます。</Text>
+                    <Text style={styles.cardTitle}>{t('onboarding.promise2.title')}</Text>
+                    <Text style={styles.cardText}>{t('onboarding.promise2.text')}</Text>
                 </View>
 
                 <View style={styles.card}>
-                    <Text style={styles.cardTitle}>3. 説教しません</Text>
-                    <Text style={styles.cardText}>アドバイスよりも、{'\n'}共感を大切にします。</Text>
+                    <Text style={styles.cardTitle}>{t('onboarding.promise3.title')}</Text>
+                    <Text style={styles.cardText}>{t('onboarding.promise3.text')}</Text>
                 </View>
             </View>
 
             <View style={styles.footer}>
-                <Button title="次へ" onPress={() => router.push('/core/profile')} />
+                <Button title={t('common.next')} onPress={() => router.push('/core/profile')} />
             </View>
         </View>
     );

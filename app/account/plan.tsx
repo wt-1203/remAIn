@@ -1,26 +1,28 @@
+import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
 import Button from '../../components/Button';
 import { Colors, Layout } from '../../constants/Colors';
 
 export default function PlanPage() {
+    const { t } = useTranslation();
     return (
         <View style={styles.container}>
-            <Text style={styles.header}>プラン設定</Text>
+            <Text style={styles.header}>{t('account.plan.title')}</Text>
 
             <View style={[styles.card, styles.activeCard]}>
                 <View style={styles.badge}>
-                    <Text style={styles.badgeText}>利用中</Text>
+                    <Text style={styles.badgeText}>{t('account.plan.active')}</Text>
                 </View>
-                <Text style={styles.planName}>フリープラン</Text>
-                <Text style={styles.price}>¥0 / 月</Text>
-                <Text style={styles.desc}>基本的な会話機能が利用できます。</Text>
+                <Text style={styles.planName}>{t('account.plan.free.name')}</Text>
+                <Text style={styles.price}>{t('account.plan.free.price')}</Text>
+                <Text style={styles.desc}>{t('account.plan.free.desc')}</Text>
             </View>
 
             <View style={styles.card}>
-                <Text style={styles.planName}>プレミアムプラン</Text>
-                <Text style={styles.price}>¥980 / 月</Text>
-                <Text style={styles.desc}>無制限の会話と、より深い分析レポート。</Text>
-                <Button title="アップグレードする" onPress={() => { }} style={{ marginTop: 16 }} />
+                <Text style={styles.planName}>{t('account.plan.premium.name')}</Text>
+                <Text style={styles.price}>{t('account.plan.premium.price')}</Text>
+                <Text style={styles.desc}>{t('account.plan.premium.desc')}</Text>
+                <Button title={t('account.plan.upgrade')} onPress={() => { }} style={{ marginTop: 16 }} />
             </View>
         </View>
     );

@@ -1,0 +1,126 @@
+{
+    "appName": "remAIn",
+    "tagline": "寄り添うAI",
+    "welcome": {
+        "subtitle": "悩む時間に、寄り添うAI",
+        "start": "はじめる"
+    },
+    "auth": {
+        "title": "アカウント連携",
+        "description": "安心してご利用いただくために、\nアカウントを作成します。",
+        "google": "Googleで続ける (Mock)",
+        "apple": "Appleで続ける (Mock)"
+    },
+    "onboarding": {
+        "title": "remAInの3つの約束",
+        "promise1": {
+            "title": "1. 否定しません",
+            "text": "あなたの感情や考えを、\nそのまま受け止めます。"
+        },
+        "promise2": {
+            "title": "2. 評価しません",
+            "text": "良い・悪いの判断をせず、\nただ横にいます。"
+        },
+        "promise3": {
+            "title": "3. 説教しません",
+            "text": "アドバイスよりも、\n共感を大切にします。"
+        }
+    },
+    "profile": {
+        "title": "プロフィール設定",
+        "description": "よりあなたに寄り添うために、\n少しだけ教えてください。",
+        "nickname": "ニックネーム",
+        "nicknamePlaceholder": "例: れみ",
+        "gender": "性別",
+        "birthYear": "生まれ年 (西暦)",
+        "birthYearPlaceholder": "例: 1995",
+        "saveAndContinue": "設定を保存して進む",
+        "saving": "保存中...",
+        "genders": {
+            "male": "男性",
+            "female": "女性",
+            "other": "その他/無回答"
+        }
+    },
+    "common": {
+        "next": "次へ"
+    },
+    "drawer": {
+        "home": "ホーム",
+        "mypage": "マイページ",
+        "plan": "プラン確認",
+        "settings": "設定",
+        "logout": "ログアウト"
+    },
+    "chat": {
+        "initialMessage": "こんにちは。何かありましたか？",
+        "mockReply": "そうなんですね。もっと詳しく教えてください。",
+        "inputPlaceholder": "メッセージを入力...",
+        "categories": {
+            "talk": "雑談",
+            "love": "恋愛",
+            "work": "仕事"
+        }
+    },
+    "quiz": {
+        "title": "性格診断",
+        "loading": "質問データを読み込み中...",
+        "notFound": "質問が見つかりません",
+        "seed": {
+            "title": "完了",
+            "message": "データ投入が完了しました！"
+        },
+        "options": {
+            "5": "とても当てはまる",
+            "4": "やや当てはまる",
+            "3": "どちらともいえない",
+            "2": "あまり当てはまらない",
+            "1": "全く当てはまらない"
+        }
+    },
+    "result": {
+        "title": "あなたの診断結果",
+        "untested": "未診断",
+        "note": "この結果をもとに、AIがあなたに\n寄り添った会話をします。",
+        "talkToAi": "AIと話す",
+        "type": {
+            "personality": "基本性格",
+            "love": "恋愛傾向",
+            "work": "仕事スタイル"
+        }
+    },
+    "next": {
+        "title": "診断完了",
+        "description": "基本診断が完了しました。\nさらに詳しく知りたいことはありますか？",
+        "diagnoseLove": "恋愛について診断する",
+        "diagnoseWork": "仕事について診断する",
+        "viewResult": "結果を見る"
+    },
+    "account": {
+        "mypage": {
+            "title": "マイページ",
+            "startDate": "利用開始日",
+            "guest": "ゲスト"
+        },
+        "plan": {
+            "title": "プラン設定",
+            "active": "利用中",
+            "upgrade": "アップグレードする",
+            "free": {
+                "name": "フリープラン",
+                "price": "¥0 / 月",
+                "desc": "基本的な会話機能が利用できます。"
+            },
+            "premium": {
+                "name": "プレミアムプラン",
+                "price": "¥980 / 月",
+                "desc": "無制限の会話と、より深い分析レポート。"
+            }
+        },
+        "settings": {
+            "title": "設定",
+            "notifications": "プッシュ通知",
+            "darkMode": "ダークモード"
+        }
+    }
+}

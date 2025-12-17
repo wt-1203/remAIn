@@ -1,30 +1,46 @@
 import { useRouter } from 'expo-router';
-import { StyleSheet, Switch, Text, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import { Alert, StyleSheet, Switch, Text, View } from 'react-native';
 import Button from '../../components/Button';
 import { Colors, Layout } from '../../constants/Colors';
 import { useAuthStore } from '../../stores/authStore';
+import { useDiagnosticsStore } from '../../stores/diagnosticsStore';
 
 export default function SettingsPage() {
     const { logout } = useAuthStore();
+    const { seedQuestions } = useDiagnosticsStore();
     const router = useRouter();
+    const { t } = useTranslation();
 
     return (
         <View style={styles.container}>
-            <Text style={styles.header}>設定</Text>
+            <Text style={styles.header}>{t('account.settings.title')}</Text>
 
             <View style={styles.section}>
                 <View style={styles.row}>
-                    <Text style={styles.label}>プッシュ通知</Text>
+                    <Text style={styles.label}>{t('account.settings.notifications')}</Text>
                     <Switch value={true} trackColor={{ true: Colors.light.primary }} />
                 </View>
                 <View style={styles.divider} />
                 <View style={styles.row}>
-                    <Text style={styles.label}>ダークモード</Text>
+                    <Text style={styles.label}>{t('account.settings.darkMode')}</Text>
                     <Switch value={false} trackColor={{ true: Colors.light.primary }} />
                 </View>
             </View>
 
-            <Button title="ログアウト" variant="outline" onPress={() => {
+            <Button
+                title={t('quiz.seed.title') + " (Update Data)"}
+                variant="secondary"
+                onPress={async () => {
+                    await seedQuestions('personality');
+                    await seedQuestions('love');
+                    await seedQuestions('work');
+                    Alert.alert(t('quiz.seed.title'), t('quiz.seed.message'));
+                }}
+                style={{ marginTop: 24 }}
+            />
+
+            <Button title={t('drawer.logout')} variant="outline" onPress={() => {
                 logout();
                 router.replace('/');
             }} style={{ marginTop: 40, borderColor: Colors.light.error }} />

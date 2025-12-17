@@ -1,17 +1,19 @@
+import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
 import { Colors, Layout } from '../../constants/Colors';
 
 export default function MyPage() {
+    const { t } = useTranslation();
     return (
         <View style={styles.container}>
-            <Text style={styles.header}>マイページ</Text>
+            <Text style={styles.header}>{t('account.mypage.title')}</Text>
             <View style={styles.card}>
-                <Text style={styles.label}>ニックネーム</Text>
-                <Text style={styles.value}>ゲスト</Text>
+                <Text style={styles.label}>{t('profile.nickname')}</Text>
+                <Text style={styles.value}>{t('account.mypage.guest')}</Text>
             </View>
 
             <View style={styles.card}>
-                <Text style={styles.label}>利用開始日</Text>
+                <Text style={styles.label}>{t('account.mypage.startDate')}</Text>
                 <Text style={styles.value}>2025/12/17</Text>
             </View>
         </View>

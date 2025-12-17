@@ -1,4 +1,5 @@
 import { useRouter } from 'expo-router';
+import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
 import Button from '../../components/Button';
 import { Colors, Layout } from '../../constants/Colors';
@@ -6,6 +7,7 @@ import { useAuthStore } from '../../stores/authStore';
 
 export default function AuthPage() {
     const router = useRouter();
+    const { t } = useTranslation();
     const { login } = useAuthStore();
 
     const handleLogin = () => {
@@ -15,20 +17,20 @@ export default function AuthPage() {
 
     return (
         <View style={styles.container}>
-            <Text style={styles.header}>アカウント連携</Text>
+            <Text style={styles.header}>{t('auth.title')}</Text>
             <Text style={styles.description}>
-                安心してご利用いただくために、{'\n'}アカウントを作成します。
+                {t('auth.description')}
             </Text>
 
             <View style={styles.spacer} />
 
             <Button
-                title="Googleで続ける (Mock)"
+                title={t('auth.google')}
                 variant="outline"
                 onPress={handleLogin}
             />
             <Button
-                title="Appleで続ける (Mock)"
+                title={t('auth.apple')}
                 variant="outline"
                 onPress={handleLogin}
             />

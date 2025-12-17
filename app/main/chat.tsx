@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { DrawerActions } from '@react-navigation/native';
 import { useNavigation } from 'expo-router';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { Colors, Layout } from '../../constants/Colors';
 
@@ -9,10 +10,11 @@ type ChatCategory = 'talk' | 'love' | 'work';
 
 export default function ChatPage() {
     const navigation = useNavigation();
+    const { t } = useTranslation();
     const [category, setCategory] = useState<ChatCategory>('talk');
     const [inputText, setInputText] = useState('');
     const [messages, setMessages] = useState<{ id: string; text: string; sender: 'user' | 'ai' }[]>([
-        { id: '1', text: 'こんにちは。何かありましたか？', sender: 'ai' },
+        { id: '1', text: t('chat.initialMessage'), sender: 'ai' },
     ]);
 
     const toggleDrawer = () => {
@@ -30,7 +32,7 @@ export default function ChatPage() {
         setTimeout(() => {
             setMessages(prev => [...prev, {
                 id: (Date.now() + 1).toString(),
-                text: 'そうなんですね。もっと詳しく教えてください。',
+                text: t('chat.mockReply'),
                 sender: 'ai'
             }]);
         }, 1000);
@@ -43,7 +45,7 @@ export default function ChatPage() {
                 <TouchableOpacity onPress={toggleDrawer}>
                     <Ionicons name="menu" size={28} color={Colors.light.text} />
                 </TouchableOpacity>
-                <Text style={styles.headerTitle}>remAIn</Text>
+                <Text style={styles.headerTitle}>{t('appName')}</Text>
                 <View style={{ width: 28 }} />
             </View>
 
@@ -56,7 +58,7 @@ export default function ChatPage() {
                         onPress={() => setCategory(cat)}
                     >
                         <Text style={[styles.tabText, category === cat && styles.activeTabText]}>
-                            {cat === 'talk' ? '雑談' : cat === 'love' ? '恋愛' : '仕事'}
+                            {t(`chat.categories.${cat}`)}
                         </Text>
                     </TouchableOpacity>
                 ))}
@@ -84,7 +86,7 @@ export default function ChatPage() {
                         style={styles.input}
                         value={inputText}
                         onChangeText={setInputText}
-                        placeholder="メッセージを入力..."
+                        placeholder={t('chat.inputPlaceholder')}
                         placeholderTextColor={Colors.light.muted}
                     />
                     <TouchableOpacity onPress={sendMessage} style={styles.sendButton}>

@@ -1,0 +1,95 @@
+{
+    "appName": "remAIn",
+    "tagline": "AI by your side",
+    "welcome": {
+        "subtitle": "AI that stays by your side in troubled times",
+        "start": "Get Started"
+    },
+    "auth": {
+        "title": "Link Account",
+        "description": "Create an account to use the service securely.",
+        "google": "Continue with Google (Mock)",
+        "apple": "Continue with Apple (Mock)"
+    },
+    "onboarding": {
+        "title": "remAIn's 3 Promises",
+        "promise1": {
+            "title": "1. No Denial",
+            "text": "We accept your feelings and thoughts as they are."
+        },
+        "promise2": {
+            "title": "2. No Judgment",
+            "text": "We won't judge good or bad,\njust be there with you."
+        },
+        "promise3": {
+            "title": "3. No Preaching",
+            "text": "We value empathy\nover advice."
+        }
+    },
+    "profile": {
+        "title": "Profile Setup",
+        "description": "Tell us a little about yourself\nso we can support you better.",
+        "nickname": "Nickname",
+        "nicknamePlaceholder": "e.g. Remi",
+        "gender": "Gender",
+        "birthYear": "Birth Year",
+        "birthYearPlaceholder": "e.g. 1995",
+        "saveAndContinue": "Save and Continue",
+        "saving": "Saving...",
+        "genders": {
+            "male": "Male",
+            "female": "Female",
+            "other": "Other / No Answer"
+        }
+    },
+    "common": {
+        "next": "Next"
+    },
+    "drawer": {
+        "home": "Home",
+        "mypage": "My Page",
+        "plan": "Plan",
+        "settings": "Settings",
+        "logout": "Log Out"
+    },
+    "chat": {
+        "initialMessage": "Hello. How can I help you today?",
+        "mockReply": "I see. Please tell me more.",
+        "inputPlaceholder": "Type a message...",
+        "categories": {
+            "talk": "Chat",
+            "love": "Love",
+            "work": "Work"
+        }
+    },
+    "quiz": {
+        "title": "Personality Quiz",
+        "loading": "Loading questions...",
+        "notFound": "Question not found",
+        "seed": {
+            "title": "Done",
+            "message": "Data seeding completed!"
+        },
+        "options": {
+            "5": "Strongly Agree",
+            "4": "Agree",
+            "3": "Neutral",
+            "2": "Disagree",
+            "1": "Strongly Disagree"
+        }
+    },
+    "result": {
+        "title": "Your Results",
+        "untested": "Untested",
+        "note": "AI will support you based on these results.",
+        "talkToAi": "Talk to AI",
+        "type": {
+            "personality": "Personality",
+            "love": "Love Style",
+            "work": "Work Style"
+        }
+    },
+    "next": {
+        "title": "Diagnosis Complete"
+    }
+}

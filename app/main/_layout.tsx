@@ -1,11 +1,13 @@
 import { DrawerContentScrollView, DrawerItem, DrawerItemList } from '@react-navigation/drawer';
 import { useRouter } from 'expo-router';
 import { Drawer } from 'expo-router/drawer';
+import { useTranslation } from 'react-i18next';
 import { Colors } from '../../constants/Colors';
 import { useAuthStore } from '../../stores/authStore';
 
 function CustomDrawerContent(props: any) {
     const router = useRouter();
+    const { t } = useTranslation();
     const { logout } = useAuthStore();
 
     return (
@@ -13,22 +15,22 @@ function CustomDrawerContent(props: any) {
             <DrawerItemList {...props} />
 
             <DrawerItem
-                label="マイページ"
+                label={t('drawer.mypage')}
                 onPress={() => router.push('/account/mypage')}
                 labelStyle={{ fontFamily: 'NotoSansJP_700Bold', color: Colors.light.text }}
             />
             <DrawerItem
-                label="プラン確認"
+                label={t('drawer.plan')}
                 onPress={() => router.push('/account/plan')}
                 labelStyle={{ fontFamily: 'NotoSansJP_400Regular', color: Colors.light.text }}
             />
             <DrawerItem
-                label="設定"
+                label={t('drawer.settings')}
                 onPress={() => router.push('/account/settings')}
                 labelStyle={{ fontFamily: 'NotoSansJP_400Regular', color: Colors.light.text }}
             />
             <DrawerItem
-                label="ログアウト"
+                label={t('drawer.logout')}
                 onPress={() => {
                     logout();
                     router.replace('/');
@@ -40,6 +42,7 @@ function CustomDrawerContent(props: any) {
 }
 
 export default function MainLayout() {
+    const { t } = useTranslation();
     return (
         <Drawer
             drawerContent={(props) => <CustomDrawerContent {...props} />}
@@ -52,8 +55,8 @@ export default function MainLayout() {
             <Drawer.Screen
                 name="chat"
                 options={{
-                    drawerLabel: 'ホーム',
-                    title: 'remAIn',
+                    drawerLabel: t('drawer.home'),
+                    title: t('appName'),
                 }}
             />
         </Drawer>

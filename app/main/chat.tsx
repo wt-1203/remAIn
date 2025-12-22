@@ -1,41 +1,144 @@
 import { Ionicons } from '@expo/vector-icons';
 import { DrawerActions } from '@react-navigation/native';
 import { useNavigation } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Animated, Easing, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { Colors, Layout } from '../../constants/Colors';
+import { useAIChat } from '../../hooks/useAIChat';
+import { DisplayMessage } from '../../services/openaiService';
+import { useAuthStore } from '../../stores/authStore';
+import { useChatStore } from '../../stores/chatStore';
 
 type ChatCategory = 'talk' | 'love' | 'work';
+
+// Typing indicator component
+function TypingIndicator() {
+    const [dot1] = useState(new Animated.Value(0));
+    const [dot2] = useState(new Animated.Value(0));
+    const [dot3] = useState(new Animated.Value(0));
+
+    useEffect(() => {
+        const animateDot = (dot: Animated.Value, delay: number) => {
+            return Animated.loop(
+                Animated.sequence([
+                    Animated.delay(delay),
+                    Animated.timing(dot, {
+                        toValue: 1,
+                        duration: 300,
+                        easing: Easing.ease,
+                        useNativeDriver: true,
+                    }),
+                    Animated.timing(dot, {
+                        toValue: 0,
+                        duration: 300,
+                        easing: Easing.ease,
+                        useNativeDriver: true,
+                    }),
+                ])
+            );
+        };
+
+        const anim1 = animateDot(dot1, 0);
+        const anim2 = animateDot(dot2, 150);
+        const anim3 = animateDot(dot3, 300);
+
+        anim1.start();
+        anim2.start();
+        anim3.start();
+
+        return () => {
+            anim1.stop();
+            anim2.stop();
+            anim3.stop();
+        };
+    }, [dot1, dot2, dot3]);
+
+    const dotStyle = (anim: Animated.Value) => ({
+        opacity: anim.interpolate({
+            inputRange: [0, 1],
+            outputRange: [0.3, 1],
+        }),
+        transform: [
+            {
+                translateY: anim.interpolate({
+                    inputRange: [0, 1],
+                    outputRange: [0, -4],
+                }),
+            },
+        ],
+    });
+    const { t } = useTranslation();
+
+    return (
+        <View style={styles.typingContainer}>
+            <Animated.View style={[styles.typingDot, dotStyle(dot1)]} />
+            <Animated.View style={[styles.typingDot, dotStyle(dot2)]} />
+            <Animated.View style={[styles.typingDot, dotStyle(dot3)]} />
+            <Text style={styles.typingText}>{t('chat.typingIndicator')}</Text>
+        </View>
+    );
+}
 
 export default function ChatPage() {
     const navigation = useNavigation();
     const { t } = useTranslation();
     const [category, setCategory] = useState<ChatCategory>('talk');
     const [inputText, setInputText] = useState('');
-    const [messages, setMessages] = useState<{ id: string; text: string; sender: 'user' | 'ai' }[]>([
-        { id: '1', text: t('chat.initialMessage'), sender: 'ai' },
-    ]);
+    const { loadSession } = useChatStore();
+    const { nickname } = useAuthStore();
+    const scrollViewRef = useRef<ScrollView>(null);
+
+    const { messages, isLoading, sendMessage, addInitialMessage, clearMessages } = useAIChat({
+        category,
+        nickname: nickname || undefined,
+    });
+
+    // Load session when category changes
+    useEffect(() => {
+        const init = async () => {
+            await loadSession(category);
+        };
+        init();
+    }, [category, loadSession]);
+
+    // Add initial message if still empty after loading
+    useEffect(() => {
+        if (!isLoading && messages.length === 0) {
+            addInitialMessage(t('chat.initialMessage'));
+        }
+    }, [category, isLoading, messages.length, addInitialMessage, t]);
 
     const toggleDrawer = () => {
         navigation.dispatch(DrawerActions.toggleDrawer());
     };
 
-    const sendMessage = () => {
-        if (!inputText.trim()) return;
-
-        const newMsg = { id: Date.now().toString(), text: inputText, sender: 'user' as const };
-        setMessages(prev => [...prev, newMsg]);
+    const handleSend = () => {
+        if (!inputText.trim() || isLoading) return;
+        sendMessage(inputText);
         setInputText('');
+    };
 
-        // Mock AI Reply
-        setTimeout(() => {
-            setMessages(prev => [...prev, {
-                id: (Date.now() + 1).toString(),
-                text: t('chat.mockReply'),
-                sender: 'ai'
-            }]);
-        }, 1000);
+    const renderMessage = (msg: DisplayMessage) => {
+        if (msg.isTyping) {
+            return (
+                <View key={msg.id} style={[styles.messageBubble, styles.aiBubble]}>
+                    <TypingIndicator />
+                </View>
+            );
+        }
+
+        return (
+            <View key={msg.id} style={[
+                styles.messageBubble,
+                msg.sender === 'user' ? styles.userBubble : styles.aiBubble
+            ]}>
+                <Text style={[
+                    styles.messageText,
+                    msg.sender === 'user' ? styles.userText : styles.aiText
+                ]}>{msg.text}</Text>
+            </View>
+        );
     };
 
     return (
@@ -65,18 +168,13 @@ export default function ChatPage() {
             </View>
 
             {/* Chat Area */}
-            <ScrollView style={styles.chatContainer} contentContainerStyle={{ padding: Layout.spacing.m }}>
-                {messages.map((msg) => (
-                    <View key={msg.id} style={[
-                        styles.messageBubble,
-                        msg.sender === 'user' ? styles.userBubble : styles.aiBubble
-                    ]}>
-                        <Text style={[
-                            styles.messageText,
-                            msg.sender === 'user' ? styles.userText : styles.aiText
-                        ]}>{msg.text}</Text>
-                    </View>
-                ))}
+            <ScrollView
+                ref={scrollViewRef}
+                style={styles.chatContainer}
+                contentContainerStyle={{ padding: Layout.spacing.m }}
+                onContentSizeChange={() => scrollViewRef.current?.scrollToEnd({ animated: true })}
+            >
+                {messages.map(renderMessage)}
             </ScrollView>
 
             {/* Input Area */}
@@ -88,8 +186,13 @@ export default function ChatPage() {
                         onChangeText={setInputText}
                         placeholder={t('chat.inputPlaceholder')}
                         placeholderTextColor={Colors.light.muted}
+                        editable={!isLoading}
                     />
-                    <TouchableOpacity onPress={sendMessage} style={styles.sendButton}>
+                    <TouchableOpacity
+                        onPress={handleSend}
+                        style={[styles.sendButton, isLoading && styles.sendButtonDisabled]}
+                        disabled={isLoading}
+                    >
                         <Ionicons name="send" size={20} color="#fff" />
                     </TouchableOpacity>
                 </View>
@@ -193,5 +296,27 @@ const styles = StyleSheet.create({
         backgroundColor: Colors.light.primary,
         justifyContent: 'center',
         alignItems: 'center',
+    },
+    sendButtonDisabled: {
+        backgroundColor: Colors.light.muted,
+        opacity: 0.5,
+    },
+    typingContainer: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        paddingVertical: 4,
+    },
+    typingDot: {
+        width: 8,
+        height: 8,
+        borderRadius: 4,
+        backgroundColor: Colors.light.primary,
+        marginRight: 4,
+    },
+    typingText: {
+        fontFamily: 'NotoSansJP_400Regular',
+        fontSize: 12,
+        color: Colors.light.muted,
+        marginLeft: 4,
     },
 });

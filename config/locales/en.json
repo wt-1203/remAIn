@@ -12,19 +12,23 @@
         "apple": "Continue with Apple (Mock)"
     },
     "onboarding": {
-        "title": "remAIn's 3 Promises",
-        "promise1": {
-            "title": "1. No Denial",
-            "text": "We accept your feelings and thoughts as they are."
+        "slide1": {
+            "title": "AI by Your Side",
+            "text": "remAIn listens while\nunderstanding you"
         },
-        "promise2": {
-            "title": "2. No Judgment",
-            "text": "We won't judge good or bad,\njust be there with you."
+        "slide2": {
+            "title": "remAIn Starts by Getting to Know You",
+            "text": "Conversations based on personality,\nlove, and work assessments",
+            "note": "No need to explain from scratch every time—\nresponses tailored to you"
         },
-        "promise3": {
-            "title": "3. No Preaching",
-            "text": "We value empathy\nover advice."
+        "slide3": {
+            "title": "No denial.\nNo pressure to answer.",
+            "text": "We respect your pace"
         }
+    },
+    "common": {
+        "next": "Next",
+        "start": "Get Started"
     },
     "profile": {
         "title": "Profile Setup",
@@ -42,9 +46,6 @@
             "other": "Other / No Answer"
         }
     },
-    "common": {
-        "next": "Next"
-    },
     "drawer": {
         "home": "Home",
         "mypage": "My Page",
@@ -60,6 +61,11 @@
             "talk": "Chat",
             "love": "Love",
             "work": "Work"
+        },
+        "typingIndicator": "Typing",
+        "errors": {
+            "connection": "Sorry, there was a connection issue. Please try again.",
+            "default": "An error occurred"
         }
     },
     "quiz": {

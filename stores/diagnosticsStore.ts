@@ -13,6 +13,11 @@ export type QuestionData = PersonalityQuestionData | LoveQuestionData | WorkQues
 
 interface DiagnosticsState {
     questions: QuestionData[];
+    cache: {
+        personality: QuestionData[];
+        love: QuestionData[];
+        work: QuestionData[];
+    };
     personalityResult: PersonalityType | null;
     loveResult: LoveType | null;
     workResult: WorkType | null;
@@ -26,6 +31,11 @@ interface DiagnosticsState {
 
 export const useDiagnosticsStore = create<DiagnosticsState>((set, get) => ({
     questions: [],
+    cache: {
+        personality: [],
+        love: [],
+        work: []
+    },
     personalityResult: null,
     loveResult: null,
     workResult: null,
@@ -36,13 +46,26 @@ export const useDiagnosticsStore = create<DiagnosticsState>((set, get) => ({
             // Only fetch if a valid type
             if (!['personality', 'love', 'work'].includes(type)) return;
 
+            // Check Cache
+            const currentCache = get().cache[type];
+            if (currentCache && currentCache.length > 0) {
+                console.log(`Using cached questions for ${type}`);
+                set({ questions: currentCache });
+                return;
+            }
+
             const q = query(collection(db, collectionPath), orderBy('order'));
             const querySnapshot = await getDocs(q);
             const questions: QuestionData[] = [];
             querySnapshot.forEach((doc) => {
                 questions.push(doc.data() as QuestionData);
             });
-            set({ questions });
+
+            // Update State & Cache
+            set((state) => ({
+                questions,
+                cache: { ...state.cache, [type]: questions }
+            }));
         } catch (error) {
             console.error(`Error fetching ${type} questions:`, error);
         }

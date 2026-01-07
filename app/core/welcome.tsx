@@ -12,6 +12,7 @@ export default function WelcomePage() {
         <View style={styles.container}>
             <View style={styles.content}>
                 <Text style={styles.title}>{t('appName')}</Text>
+                <Text style={styles.headline}>{t('welcome.title')}</Text>
                 <Text style={styles.subtitle}>{t('welcome.subtitle')}</Text>
 
                 {/* Abstract Art Placeholder */}
@@ -43,12 +44,21 @@ const styles = StyleSheet.create({
         fontFamily: 'NotoSansJP_700Bold',
         fontSize: 40,
         color: Colors.light.primary,
+        marginBottom: Layout.spacing.m,
+    },
+    headline: {
+        fontFamily: 'NotoSansJP_700Bold',
+        fontSize: 24,
+        color: Colors.light.text,
+        textAlign: 'center',
         marginBottom: Layout.spacing.s,
     },
     subtitle: {
         fontFamily: 'NotoSansJP_400Regular',
         fontSize: 16,
         color: Colors.light.muted,
+        textAlign: 'center',
+        lineHeight: 24,
         marginBottom: Layout.spacing.xxl,
     },
     artPlaceholder: {

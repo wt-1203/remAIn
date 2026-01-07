@@ -1,11 +1,16 @@
 import { useRouter } from 'expo-router';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Dimensions, NativeScrollEvent, NativeSyntheticEvent, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Dimensions, Image, NativeScrollEvent, NativeSyntheticEvent, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Button from '../../components/Button';
 import { Colors, Layout } from '../../constants/Colors';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
+
+// Import onboarding images
+const slide1Image = require('../../assets/images/onboarding/slide1.png');
+const slide2Image = require('../../assets/images/onboarding/slide2.png');
+const slide3Image = require('../../assets/images/onboarding/slide3.png');
 
 export default function OnboardingPage() {
     const router = useRouter();
@@ -17,15 +22,18 @@ export default function OnboardingPage() {
         {
             title: t('onboarding.slide1.title'),
             text: t('onboarding.slide1.text'),
+            image: slide1Image,
         },
         {
             title: t('onboarding.slide2.title'),
             text: t('onboarding.slide2.text'),
             note: t('onboarding.slide2.note'),
+            image: slide2Image,
         },
         {
             title: t('onboarding.slide3.title'),
             text: t('onboarding.slide3.text'),
+            image: slide3Image,
         },
     ];
 
@@ -61,21 +69,18 @@ export default function OnboardingPage() {
             >
                 {slides.map((slide, index) => (
                     <View key={index} style={styles.slide}>
-                        {/* Abstract Background Shapes */}
-                        <View style={styles.artContainer}>
-                            <View style={[styles.shape, (styles as any)[`shape${index}A`]]} />
-                            <View style={[styles.shape, (styles as any)[`shape${index}B`]]} />
-                        </View>
-
                         <View style={styles.slideContent}>
                             <Text style={styles.slideTitle}>{slide.title}</Text>
                             <Text style={styles.slideText}>{slide.text}</Text>
-                            {slide.note && (
-                                <View style={styles.noteContainer}>
-                                    <View style={styles.noteLine} />
-                                    <Text style={styles.noteText}>{slide.note}</Text>
-                                </View>
-                            )}
+                        </View>
+
+                        {/* Mockup Image */}
+                        <View style={styles.imageContainer}>
+                            <Image
+                                source={slide.image}
+                                style={styles.mockupImage}
+                                resizeMode="contain"
+                            />
                         </View>
                     </View>
                 ))}
@@ -94,7 +99,7 @@ export default function OnboardingPage() {
                     ))}
                 </View>
                 <Button
-                    title={isLastSlide ? t('common.start') : t('common.next')}
+                    title={isLastSlide ? t('onboarding.slide3.start') : t('common.next')}
                     onPress={handleNext}
                 />
             </View>
@@ -113,130 +118,46 @@ const styles = StyleSheet.create({
     slide: {
         width: SCREEN_WIDTH,
         flex: 1,
-        justifyContent: 'center',
+        justifyContent: 'flex-start',
         alignItems: 'center',
         paddingHorizontal: Layout.spacing.xl,
+        paddingTop: SCREEN_WIDTH * 0.3, // Increased top spacing
     },
-    artContainer: {
-        width: 280,
-        height: 280,
-        position: 'absolute',
-        top: '15%',
-        justifyContent: 'center',
-        alignItems: 'center',
+    imageContainer: {
+        width: SCREEN_WIDTH * 0.8,
+        height: SCREEN_WIDTH * 0.8 * 1.2, // Aspect ratio 1:1.2
+        marginTop: 'auto', // Push to bottom of available space
+        marginBottom: Layout.spacing.xxl, // Add bottom spacing
+        borderRadius: Layout.radius.l,
+        overflow: 'hidden',
+        backgroundColor: Colors.light.surface,
     },
-    shape: {
-        position: 'absolute',
-        borderRadius: Layout.radius.xl,
-    },
-    // Slide 1 Shapes
-    shape0A: {
-        width: 140,
-        height: 140,
-        backgroundColor: Colors.light.primary,
-        opacity: 0.15,
-        top: 20,
-        left: 40,
-        borderRadius: 70,
-    },
-    shape0B: {
-        width: 180,
-        height: 180,
-        backgroundColor: Colors.light.secondary,
-        opacity: 0.2,
-        bottom: 0,
-        right: 20,
-        borderRadius: 90,
-    },
-    // Slide 2 Shapes
-    shape1A: {
-        width: 160,
-        height: 160,
-        backgroundColor: Colors.light.accent,
-        opacity: 0.15,
-        top: 0,
-        right: 40,
-        borderRadius: 80,
-    },
-    shape1B: {
-        width: 140,
-        height: 140,
-        backgroundColor: Colors.light.primary,
-        opacity: 0.1,
-        bottom: 40,
-        left: 20,
-        borderRadius: 70,
-    },
-    // Slide 3 Shapes
-    shape2A: {
-        width: 200,
-        height: 200,
-        backgroundColor: Colors.light.secondary,
-        opacity: 0.15,
-        top: 40,
-        left: -10,
-        borderRadius: 100,
-    },
-    shape2B: {
-        width: 120,
-        height: 120,
-        backgroundColor: Colors.light.accent,
-        opacity: 0.2,
-        bottom: 20,
-        right: 40,
-        borderRadius: 60,
+    mockupImage: {
+        width: '100%',
+        height: '100%',
     },
     slideContent: {
         alignItems: 'center',
         maxWidth: 320,
         zIndex: 1,
+        height: 140, // Fixed height to align images across all slides
+        justifyContent: 'flex-start',
     },
     slideTitle: {
         fontFamily: 'NotoSansJP_700Bold',
-        fontSize: 26,
+        fontSize: 28, // Slightly larger
         color: Colors.light.primary,
         textAlign: 'center',
-        marginBottom: Layout.spacing.l,
-        lineHeight: 38,
+        marginBottom: Layout.spacing.m,
+        lineHeight: 40,
     },
     slideText: {
         fontFamily: 'NotoSansJP_400Regular',
-        fontSize: 17,
+        fontSize: 16,
         color: Colors.light.text,
         textAlign: 'center',
-        lineHeight: 28,
-    },
-    noteContainer: {
-        marginTop: Layout.spacing.xl,
-        backgroundColor: Colors.light.surface,
-        borderRadius: Layout.radius.m,
-        padding: Layout.spacing.l,
-        width: '100%',
-        flexDirection: 'row',
-        alignItems: 'center',
-        // Subtle Shadow
-        shadowColor: Colors.light.muted,
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.08,
-        shadowRadius: 8,
-        elevation: 3,
-        borderWidth: 1,
-        borderColor: 'rgba(0,0,0,0.02)',
-    },
-    noteLine: {
-        width: 4,
-        height: '100%',
-        backgroundColor: Colors.light.secondary,
-        marginRight: Layout.spacing.m,
-        borderRadius: 2,
-    },
-    noteText: {
-        flex: 1,
-        fontFamily: 'NotoSansJP_400Regular',
-        fontSize: 14,
-        color: Colors.light.muted,
-        textAlign: 'left',
-        lineHeight: 22,
+        lineHeight: 26,
+        marginBottom: Layout.spacing.l,
     },
     footer: {
         paddingHorizontal: Layout.spacing.l,

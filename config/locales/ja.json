@@ -2,7 +2,8 @@
     "appName": "remAIn",
     "tagline": "寄り添うAI",
     "welcome": {
-        "subtitle": "悩む時間に、寄り添うAI",
+        "title": "もう、一人で抱えなくていい",
+        "subtitle": "あなたの性格を知っている相棒が、\nそっと相談にのります。",
         "start": "はじめる"
     },
     "auth": {
@@ -13,17 +14,17 @@
     },
     "onboarding": {
         "slide1": {
-            "title": "悩む時間に、寄り添うAI",
-            "text": "remAInは、あなたを理解しながら\n話を聞きます"
+            "title": "まずは、あなたを診断。",
+            "text": "性格・恋愛・仕事。いくつかの質問に答えるだけで、あなたのタイプがわかります。"
         },
         "slide2": {
-            "title": "remAInは、あなたを知るところから始まります",
-            "text": "性格・恋愛・仕事の診断をもとに、\n会話します",
-            "note": "毎回ゼロから説明しなくていい、\nあなたに合わせた返答"
+            "title": "いつでも話しかけて。",
+            "text": "答えを出す必要はありません。ふと話したくなった時に、ここにいます。"
         },
         "slide3": {
-            "title": "否定しません。\n無理に答えさせません。",
-            "text": "あなたのペースを大切にします"
+            "title": "あなたに合った言葉で。",
+            "text": "診断結果をもとに、あなたの性格に寄り添った返答をします。",
+            "start": "プロフィールを入力する"
         }
     },
     "common": {
@@ -32,18 +33,18 @@
     },
     "profile": {
         "title": "プロフィール設定",
-        "description": "よりあなたに寄り添うために、\n少しだけ教えてください。",
+        "description": "まずはあなたのことを教えてください。",
         "nickname": "ニックネーム",
         "nicknamePlaceholder": "例: れみ",
         "gender": "性別",
         "birthYear": "生まれ年 (西暦)",
         "birthYearPlaceholder": "例: 1995",
-        "saveAndContinue": "設定を保存して進む",
+        "saveAndContinue": "診断に進む",
         "saving": "保存中...",
         "genders": {
             "male": "男性",
             "female": "女性",
-            "other": "その他/無回答"
+            "other": "その他"
         }
     },
     "drawer": {

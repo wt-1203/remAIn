@@ -2,7 +2,8 @@
     "appName": "remAIn",
     "tagline": "AI by your side",
     "welcome": {
-        "subtitle": "AI that stays by your side in troubled times",
+        "title": "You Don't Have to Be Alone",
+        "subtitle": "A partner who knows your personality\nis here to listen gently.",
         "start": "Get Started"
     },
     "auth": {
@@ -13,17 +14,17 @@
     },
     "onboarding": {
         "slide1": {
-            "title": "AI by Your Side",
-            "text": "remAIn listens while\nunderstanding you"
+            "title": "First, let's learn about you.",
+            "text": "Personality, love, work. Answer a few questions to discover your type."
         },
         "slide2": {
-            "title": "remAIn Starts by Getting to Know You",
-            "text": "Conversations based on personality,\nlove, and work assessments",
-            "note": "No need to explain from scratch every time—\nresponses tailored to you"
+            "title": "Talk to me anytime.",
+            "text": "You don't need to have answers. I'm here whenever you feel like talking."
         },
         "slide3": {
-            "title": "No denial.\nNo pressure to answer.",
-            "text": "We respect your pace"
+            "title": "Words tailored to you.",
+            "text": "Based on your diagnosis, I'll respond in a way that fits your personality.",
+            "start": "Set Up Profile"
         }
     },
     "common": {
@@ -32,18 +33,18 @@
     },
     "profile": {
         "title": "Profile Setup",
-        "description": "Tell us a little about yourself\nso we can support you better.",
+        "description": "First, tell us about yourself.",
         "nickname": "Nickname",
         "nicknamePlaceholder": "e.g. Remi",
         "gender": "Gender",
         "birthYear": "Birth Year",
         "birthYearPlaceholder": "e.g. 1995",
-        "saveAndContinue": "Save and Continue",
+        "saveAndContinue": "Proceed to Diagnosis",
         "saving": "Saving...",
         "genders": {
             "male": "Male",
             "female": "Female",
-            "other": "Other / No Answer"
+            "other": "Other"
         }
     },
     "drawer": {
@@ -96,6 +97,37 @@
         }
     },
     "next": {
-        "title": "Diagnosis Complete"
+        "title": "Diagnosis Complete",
+        "description": "The basic assessment is complete.\nIs there anything else you'd like to explore?",
+        "diagnoseLove": "Diagnose Love Style",
+        "diagnoseWork": "Diagnose Work Style",
+        "viewResult": "View Results"
+    },
+    "account": {
+        "mypage": {
+            "title": "My Page",
+            "startDate": "Start Date",
+            "guest": "Guest"
+        },
+        "plan": {
+            "title": "Plan Settings",
+            "active": "Active",
+            "upgrade": "Upgrade Now",
+            "free": {
+                "name": "Free Plan",
+                "price": "$0 / month",
+                "desc": "Basic chat features included."
+            },
+            "premium": {
+                "name": "Premium Plan",
+                "price": "$9.99 / month",
+                "desc": "Unlimited chats and deep analytical reports."
+            }
+        },
+        "settings": {
+            "title": "Settings",
+            "notifications": "Push Notifications",
+            "darkMode": "Dark Mode"
+        }
     }
 }

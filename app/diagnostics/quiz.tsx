@@ -1,7 +1,7 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Button from '../../components/Button';
 import { Colors, Layout } from '../../constants/Colors';
 import { DiagnosticType, useDiagnosticsStore } from '../../stores/diagnosticsStore';
@@ -55,28 +55,14 @@ export default function QuizPage() {
         }
     };
 
-    const handleSeed = async () => {
-        setIsLoading(true);
-        await seedQuestions(currentType);
-        await fetchQuestions(currentType);
-        setIsLoading(false);
-        Alert.alert(t('quiz.seed.title'), t('quiz.seed.message'));
-    };
-
     const isLoadableType = ['personality', 'love', 'work'].includes(currentType);
 
     if (isLoadableType && questions.length === 0) {
         return (
             <View style={styles.container}>
-                <Text style={styles.text}>{t('quiz.loading')}</Text>
-                {/* Dev Only: Seed Button */}
-                <Button
-                    title={`データ投入 (${currentType})`}
-                    onPress={handleSeed}
-                    variant="outline"
-                    disabled={isLoading}
-                    style={{ marginTop: 20 }}
-                />
+                <ActivityIndicator size="large" color={Colors.light.primary} />
+                <Text style={[styles.text, { marginTop: 24 }]}>{t('quiz.loading')}</Text>
+                <Text style={styles.loadingAppName}>{t('appName')}</Text>
             </View>
         );
     }
@@ -148,5 +134,14 @@ const styles = StyleSheet.create({
         fontSize: 16,
         color: Colors.light.text,
         textAlign: 'center',
+    },
+    loadingAppName: {
+        position: 'absolute',
+        bottom: 50,
+        fontFamily: 'NotoSansJP_700Bold',
+        fontSize: 20,
+        color: Colors.light.primary,
+        opacity: 0.15,
+        letterSpacing: 4,
     }
 });

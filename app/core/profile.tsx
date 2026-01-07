@@ -1,10 +1,13 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Dimensions, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import Button from '../../components/Button';
 import { Colors, Layout } from '../../constants/Colors';
 import { useAuthStore } from '../../stores/authStore';
+import { useDiagnosticsStore } from '../../stores/diagnosticsStore';
+
+const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
 const GENDERS = ['male', 'female', 'other'];
 
@@ -12,6 +15,7 @@ export default function ProfilePage() {
     const router = useRouter();
     const { t } = useTranslation();
     const { completeProfile } = useAuthStore();
+    const { seedQuestions, fetchQuestions } = useDiagnosticsStore();
 
     const [nickname, setNickname] = useState('');
     const [gender, setGender] = useState('');
@@ -26,6 +30,17 @@ export default function ProfilePage() {
         setIsSubmitting(true);
         try {
             await completeProfile(nickname, gender, birthYear);
+
+            // Seed diagnostic questions in the background
+            await Promise.all([
+                seedQuestions('personality'),
+                seedQuestions('love'),
+                seedQuestions('work')
+            ]);
+
+            // Prime the cache for the quiz so it shows immediately
+            await fetchQuestions('personality');
+
             router.replace('/diagnostics/quiz');
         } catch (error) {
             console.error(error);
@@ -102,22 +117,23 @@ const styles = StyleSheet.create({
         flexGrow: 1,
         backgroundColor: Colors.light.background,
         padding: Layout.spacing.l,
-        justifyContent: 'center',
+        paddingTop: SCREEN_WIDTH * 0.3, // Match Onboarding spacing
     },
     header: {
         fontFamily: 'NotoSansJP_700Bold',
-        fontSize: 24,
-        color: Colors.light.text,
+        fontSize: 28, // Matches Onboarding slideTitle
+        color: Colors.light.primary,
         textAlign: 'center',
         marginBottom: Layout.spacing.m,
+        lineHeight: 40,
     },
     description: {
         fontFamily: 'NotoSansJP_400Regular',
-        fontSize: 14,
-        color: Colors.light.muted,
+        fontSize: 16, // Matches Onboarding slideText
+        color: Colors.light.text, // Changed from muted to text for better readability
         textAlign: 'center',
-        marginBottom: Layout.spacing.xl,
-        lineHeight: 22,
+        marginBottom: Layout.spacing.xxl,
+        lineHeight: 24,
     },
     formGroup: {
         marginBottom: Layout.spacing.l,
